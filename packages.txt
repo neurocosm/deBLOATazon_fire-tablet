@@ -1,0 +1,84 @@
+# deBLOATazon package list
+#
+# One package per line:   tier | package | what it is | note
+#
+# Tiers build on each other:
+#   safe         Amazon media apps, Alexa, Kids, ads and some telemetry. Nothing the tablet needs.
+#   aggressive   safe + Kindle, Appstore, Silk, cloud sync/backup, Amazon search and home-screen extras.
+#   chrome-only  aggressive + the stock Android utility apps (calendar, clock, camera...).
+#
+# A note of "protected 8.3.3.8" means Fire OS 8.3.3.8 refuses to disable it.
+# The scripts still try (newer or older builds may allow it) and report "blocked".
+#
+# Never add: com.amazon.firelauncher (your only home screen), com.android.settings,
+# com.android.systemui, com.amazon.webview.chromium, com.android.documentsui (file picker),
+# com.amazon.kindle.otter.oobe (setup), com.amazon.dcp / com.amazon.identity.* (account plumbing).
+
+# ---- safe -------------------------------------------------------------------
+safe|com.amazon.dee.app|Alexa app|
+safe|com.amazon.dee.alexaonandroidos|Alexa on-device service|
+safe|com.amazon.tablet.voiceassistant|Alexa voice assistant|
+safe|com.amazon.avod|Prime Video|
+safe|com.amazon.imdb.tv.mobile.app|Freevee (IMDb TV)|
+safe|com.amazon.mp3|Amazon Music|
+safe|com.amazon.photos|Amazon Photos|
+safe|com.audible.application.kindle|Audible|
+safe|com.amazon.sneakpeek|Sneak Peek (ads)|
+safe|com.amazon.tablet.generative.wallpaper|AI wallpaper|
+safe|com.amazon.tahoe|Amazon Kids|
+safe|com.amazon.cloud9.kids|Amazon Kids browser|
+safe|com.amazon.comms.kids|Amazon Kids calling|
+safe|com.amazon.windowshop|Amazon Shopping|
+safe|com.amazon.weather|Weather|
+safe|com.kingsoft.office.amz|WPS Office|
+safe|com.android.music|Music player|
+safe|com.amazon.wirelessmetrics.service|Wi-Fi metrics|
+safe|com.amazon.kindle.kso|Lock-screen ads (Special Offers)|protected 8.3.3.8
+safe|com.amazon.client.metrics|App usage metrics|protected 8.3.3.8
+safe|com.amazon.device.metrics|Device metrics|protected 8.3.3.8
+safe|com.amazon.device.crashmanager|Crash reporting|protected 8.3.3.8
+safe|com.amazon.device.logmanager|Log uploading|protected 8.3.3.8
+
+# ---- aggressive -------------------------------------------------------------
+aggressive|com.amazon.kindle|Kindle|
+aggressive|com.amazon.venezia|Amazon Appstore|install Play Store first if you need apps
+aggressive|com.amazon.cloud9|Silk browser|
+aggressive|com.amazon.cloud9.contentservice|Silk content service|
+aggressive|com.amazon.spiderpork|Amazon Luna|
+aggressive|com.android.email|Email|
+aggressive|com.amazon.dp.contacts|Amazon contacts sync|
+aggressive|com.amazon.device.backup|Cloud backup|
+aggressive|com.amazon.fireos.cirruscloud|Amazon cloud service|
+aggressive|com.amazon.sync.provider.ipc|Cloud sync provider|
+aggressive|com.amazon.wifilocker|Saves Wi-Fi passwords to Amazon|
+aggressive|com.amazon.sharingservice.android.client.proxy|Sharing service|
+aggressive|com.amazon.whisperplay.contracts|Casting (Whisperplay)|
+aggressive|com.amazon.firespotlight|Home-screen spotlight content|
+aggressive|com.amazon.kindle.starsight|Home-screen recommendations|
+aggressive|com.amazon.kindle.unifiedSearch|Amazon search|
+aggressive|com.amazon.wallpaper|Amazon wallpapers (lock screen goes black)|
+aggressive|com.amazon.hybridadidservice|Advertising ID service|
+aggressive|com.amazon.imp|In-app purchasing|
+aggressive|com.amazon.hourglass|Parental time limits|
+aggressive|com.amazon.dp.logger|Logger|
+aggressive|com.amazon.logan|Logging service|
+aggressive|com.amazon.connectivitydiag|Connectivity diagnostics|
+aggressive|com.amazon.speakscreen|Read-aloud (accessibility)|
+aggressive|com.amazon.accessorynotifier|Accessory alerts|
+aggressive|com.amazon.csapp|Help and customer service|protected 8.3.3.8
+aggressive|com.amazon.device.messaging|Amazon push messaging|protected 8.3.3.8
+aggressive|com.amazon.device.sync|Device sync|protected 8.3.3.8
+aggressive|com.amazon.sync.service|Sync service|protected 8.3.3.8
+aggressive|com.amazon.parentalcontrols|Parental controls|protected 8.3.3.8
+aggressive|com.amazon.tcomm|Amazon comms|protected 8.3.3.8
+aggressive|com.amazon.tcomm.client|Amazon comms client|protected 8.3.3.8
+aggressive|com.amazon.whisperlink.core.android|Whisperlink (device discovery)|protected 8.3.3.8
+aggressive|com.amazon.tv.launcher|Fire TV home (unused on tablets)|protected 8.3.3.8
+
+# ---- chrome-only ------------------------------------------------------------
+chrome-only|com.android.calculator2|Calculator|
+chrome-only|com.android.calendar|Calendar|
+chrome-only|com.android.contacts|Contacts|
+chrome-only|com.android.deskclock|Clock (alarms stop working)|
+chrome-only|com.android.camera2|Camera app (Chrome can still use the camera)|
+chrome-only|com.android.gallery3d|Photos / gallery|
