@@ -1,0 +1,6 @@
+# Undo logs contain your tablet's serial number
+backups/
+
+# Google's adb, downloaded per machine
+platform-tools/
+platform-tools*.zip
